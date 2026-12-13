@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuidaMed — Salud clara para ti y tu familia</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Menú global entre las 3 pantallas -->
+  <header class="global-nav" role="banner">
+    <div class="global-nav__inner">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">+</span>
+        <span class="brand__name">CuidaMed</span>
+      </div>
+
+      <nav aria-label="Selector de vistas de CuidaMed" class="view-switcher" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          id="tab-prevencion"
+          aria-selected="true"
+          aria-controls="screen-prevencion"
+          tabindex="0"
+          class="view-tab active"
+          data-target="screen-prevencion"
+        >
+          1. Prevención <span class="badge-device">Móvil</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-cronicos"
+          aria-selected="false"
+          aria-controls="screen-cronicos"
+          tabindex="-1"
+          class="view-tab"
+          data-target="screen-cronicos"
+        >
+          2. Crónicos y Mayores <span class="badge-device">Móvil</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-cuidadores"
+          aria-selected="false"
+          aria-controls="screen-cuidadores"
+          tabindex="-1"
+          class="view-tab"
+          data-target="screen-cuidadores"
+        >
+          3. Cuidadores <span class="badge-device">Escritorio</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Región de anuncios para lectores de pantalla -->
+  <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+  <main id="main-content" class="app-stage">
+    <!-- ===================================================================
+         PANTALLA 1: PREVENCIÓN (MÓVIL)
+         =================================================================== -->
+    <section
+      id="screen-prevencion"
+      role="tabpanel"
+      aria-labelledby="tab-prevencion"
+      class="screen-view mobile-frame active"
+    >
+      <header class="app-header">
+        <h1>CuidaMed - Prevenir</h1>
+      </header>
+
+      <div class="screen-body" id="prevencion-content">
+        <!-- Simulación 1: IA simulada - Recomendación de chequeos -->
+        <article class="card" id="card-chequeo-ia" aria-labelledby="titulo-ia-chequeo">
+          <div class="ai-badge-row">
+            <span class="ai-pill">IA simulada</span>
+            <span class="card__tag">Chequeo sugerido</span>
+          </div>
+
+          <div id="chequeo-activo-view">
+            <h2 id="titulo-ia-chequeo" class="card__title">Perfil lipídico</h2>
+            <p id="desc-ia-chequeo" class="card__helper">
+              Análisis de sangre simple para revisar colesterol y triglicéridos (Edad: 38 años).
+            </p>
+
+            <!-- Formulario inline de edición (conserva datos si hay error) -->
+            <form id="form-editar-chequeo" class="inline-form" novalidate hidden>
+              <div class="form-field">
+                <label for="input-prev-edad">Tu edad (años):</label>
+                <input
+                  type="number"
+                  id="input-prev-edad"
+                  name="edad"
+                  value="38"
+                  min="1"
+                  max="120"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="input-prev-meses">Meses desde tu último examen:</label>
+                <input
+                  type="number"
+                  id="input-prev-meses"
+                  name="meses"
+                  value="26"
+                  min="0"
+                  max="240"
+                  required
+                />
+              </div>
+
+              <p id="error-form-prev" class="form-error" role="alert" hidden></p>
+
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-edit-prev">
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-teal-solid">
+                  Aplicar cambios
+                </button>
+              </div>
+            </form>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-outline" id="btn-porque-prev">
+                ¿Por qué?
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline"
+                data-modal-title="Fuente médica confiable"
+                data-modal-body="Guía de Prevención Cardiovascular del Ministerio de Salud (MINSA) y Organización Panamericana de la Salud (OPS)."
+              >
+                Fuente
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-editar-datos-prev">
+                Editar
+              </button>
+            </div>
+
+            <div class="card__footer-action">
+              <button type="button" class="btn btn-ghost" id="btn-descartar-sugerencia">
+                Descartar
+              </button>
+            </div>
+          </div>
+
+          <!-- Estado cuando se descarta la sugerencia -->
+          <div id="chequeo-descartado-view" hidden>
+            <p class="card__helper">
+              Sugerencia descartada por ti. Puedes volver a verla cuando quieras.
+            </p>
+            <button type="button" class="btn btn-outline" id="btn-restaurar-ia">
+              Restaurar sugerencia
+            </button>
+          </div>
+        </article>
+
+        <!-- Bloque 2: Clínica sugerida y reserva -->
+        <article class="card" id="card-clinica-prev" aria-labelledby="titulo-clinica">
+          <div class="clinic-header">
+            <h2 id="titulo-clinica" class="card__title">Clínica A</h2>
+            <span class="rating" aria-label="Calificación 4.8 de 5 estrellas">★ 4.8</span>
+          </div>
+
+          <ul class="meta-list">
+            <li>Copago <strong>S/. 30</strong> • 2 km • Hoy 5 pm</li>
+            <li>Teleconsulta • <span class="status-ok">cubierto ✓</span></li>
+          </ul>
+
+          <div class="btn-row-2">
+            <button
+              type="button"
+              class="btn btn-outline"
+              id="btn-comparar-clinicas"
+              data-modal-title="Comparar opciones cercanas"
+              data-modal-body="• Clínica A: Copago S/. 30 | 2 km | Hoy 5:00 pm (Cubierto ✓)&#10;• Centro Médico Sol: Copago S/. 25 | 4.5 km | Mañana 9:00 am (Cubierto ✓)&#10;• Clínica Norte: Copago S/. 45 | 1.8 km | Hoy 6:30 pm"
+            >
+              Comparar
+            </button>
+            <button type="button" class="btn btn-coral" id="btn-reservar-clinica">
+              Reservar
+            </button>
+          </div>
+        </article>
+
+        <!-- Bloque 3: Visibilidad del estado -->
+        <article class="card" id="card-reserva-prev" aria-labelledby="titulo-reserva-estado">
+          <div class="progress-header">
+            <h2 id="titulo-reserva-estado" class="card__subtitle">
+              Reserva: Paso <span id="paso-actual">1</span> de 3
+            </h2>
+            <span class="saved-badge" id="borrador-estado">Borrador guardado ✓</span>
+          </div>
+
+          <div
+            class="step-boxes"
+            role="progressbar"
+            aria-valuenow="1"
+            aria-valuemin="1"
+            aria-valuemax="3"
+            aria-label="Progreso de reserva: paso 1 de 3"
+            id="reserva-progressbar"
+          >
+            <span class="step-box filled" aria-hidden="true"></span>
+            <span class="step-box filled" aria-hidden="true"></span>
+            <span class="step-box" aria-hidden="true"></span>
+            <span class="step-box" aria-hidden="true"></span>
+            <span class="step-box" aria-hidden="true"></span>
+            <span class="step-box" aria-hidden="true"></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Barra inferior móvil -->
+      <nav class="bottom-nav" aria-label="Navegación de Prevención">
+        <button type="button" class="bottom-nav__item active" data-subview="Prevenir">
+          Prevenir
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Comparar">
+          Comparar
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Reservar">
+          Reservar
+        </button>
+      </nav>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 2: CRÓNICOS Y ADULTOS MAYORES (MÓVIL, BOTONES GRANDES)
+         =================================================================== -->
+    <section
+      id="screen-cronicos"
+      role="tabpanel"
+      aria-labelledby="tab-cronicos"
+      class="screen-view mobile-frame senior-mode"
+      hidden
+    >
+      <header class="app-header app-header--split">
+        <h1>CuidaMed - Hoy</h1>
+        <button
+          type="button"
+          class="btn-font-toggle"
+          id="btn-toggle-font"
+          aria-pressed="false"
+          aria-label="Aumentar tamaño de letra"
+        >
+          [A+]
+        </button>
+      </header>
+
+      <div class="screen-body">
+        <!-- Bloque 1: Botones grandes según situación del usuario -->
+        <article class="card" id="card-hoy-cronicos" aria-labelledby="titulo-medicina">
+          <h2 id="titulo-medicina" class="senior-title">8:00 Losartán</h2>
+          <p class="senior-note">1 pastilla con un vaso de agua.</p>
+
+          <button
+            type="button"
+            class="btn btn-coral btn-giant"
+            id="btn-tomado"
+            aria-pressed="false"
+          >
+            ✓ Tomado
+          </button>
+
+          <p class="exam-reminder">
+            <strong>Examen mañana:</strong> Ayuno de 8 horas
+          </p>
+        </article>
+
+        <!-- Bloque 2: Visibilidad del estado -->
+        <article class="card" id="card-resultado-cronicos" aria-labelledby="titulo-resultado">
+          <h2 id="titulo-resultado" class="senior-subtitle">Resultado: En proceso</h2>
+          <p class="senior-text">Disponible el jueves</p>
+        </article>
+
+        <!-- Simulación 2: IA simulada - Lectura en voz de resultados -->
+        <article class="card" aria-labelledby="titulo-ia-explica">
+          <div class="ai-badge-row">
+            <span class="ai-pill">IA simulada</span>
+            <span class="card__tag">Lectura en voz de resultados</span>
+          </div>
+
+          <h2 id="titulo-ia-explica" class="senior-subtitle">Explicación sencilla</h2>
+          <p id="texto-explicacion-ia" class="senior-text">
+            Tu presión arterial de esta semana está estable. Sigue tomando tu pastilla a las 8:00 de la mañana.
+          </p>
+
+          <!-- Indicador visual cuando la voz está activa -->
+          <div id="audio-status-bar" class="audio-status" role="status" hidden>
+            <span class="audio-dot" aria-hidden="true"></span>
+            <span id="audio-status-text">Leyendo resultado en voz alta...</span>
+          </div>
+
+          <div class="btn-row-3">
+            <button type="button" class="btn btn-teal-solid btn-large" id="btn-activar-voz">
+              ))) Activar
+            </button>
+            <button type="button" class="btn btn-outline btn-large" id="btn-detener-voz" disabled>
+              Detener
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline btn-large"
+              data-modal-title="Fuente de la explicación"
+              data-modal-body="Explicación generada con base en tu control del Dr. Carlos Mendoza (10/12/2026) y la Guía de Hipertensión Arterial del MINSA."
+            >
+              Ver fuente
+            </button>
+          </div>
+
+          <p class="disclaimer">No reemplaza a tu médico.</p>
+        </article>
+
+        <!-- Bloque 4: Autonomía y privacidad -->
+        <button
+          type="button"
+          class="btn btn-outline btn-giant-outline"
+          id="btn-privacidad-cronicos"
+          data-modal-title="¿Quién ve mis datos?"
+          data-modal-body="Solo tú y tu hijo Luis (cuidador autorizado) pueden ver tus medicinas y citas. Puedes quitar este permiso cuando quieras."
+        >
+          ¿Quién ve mis datos?
+        </button>
+      </div>
+
+      <!-- Barra inferior móvil -->
+      <nav class="bottom-nav bottom-nav--large" aria-label="Navegación de Salud Hoy">
+        <button type="button" class="bottom-nav__item active" data-subview="Hoy">
+          Hoy
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Resultado">
+          Resultado
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Documentos">
+          Documentos
+        </button>
+      </nav>
+    </section>
+
+    <!-- ===================================================================
+         PANTALLA 3: CUIDADORES (ESCRITORIO)
+         =================================================================== -->
+    <section
+      id="screen-cuidadores"
+      role="tabpanel"
+      aria-labelledby="tab-cuidadores"
+      class="screen-view desktop-frame"
+      hidden
+    >
+      <header class="app-header">
+        <h1>CuidaMed - Mi familia</h1>
+      </header>
+
+      <!-- Perfiles siempre visibles: reconocer antes que recordar -->
+      <div class="family-bar" id="family-bar" role="group" aria-label="Seleccionar familiar">
+        <button type="button" class="profile-chip active" aria-pressed="true" data-member="ana">
+          Ana, 5
+        </button>
+        <button type="button" class="profile-chip" aria-pressed="false" data-member="luis">
+          Luis, 8
+        </button>
+        <button type="button" class="profile-chip" aria-pressed="false" data-member="papa">
+          Papá, 72
+        </button>
+      </div>
+
+      <!-- Grilla principal de 2 columnas en escritorio -->
+      <div class="desktop-grid">
+        <!-- Columna izquierda: Calendario y comprobante con bloqueo de doble clic -->
+        <div class="desktop-col">
+          <article class="card" id="card-calendario-cuidadores" aria-labelledby="titulo-calendario-familiar">
+            <h2 id="titulo-calendario-familiar" class="card__title">Calendario de Ana</h2>
+
+            <ul class="schedule-list" id="lista-citas-familiar">
+              <li><strong>Lun 10:00</strong> · Vacuna</li>
+              <li><strong>Jue 16:00</strong> · Control pediátrico</li>
+            </ul>
+
+            <button type="button" class="btn btn-teal-solid" id="btn-confirmar-cita">
+              Confirmar cita
+            </button>
+          </article>
+
+          <!-- Comprobante visible al confirmar -->
+          <article class="card receipt-card" id="card-comprobante" aria-live="polite" hidden>
+            <p class="receipt-number" id="texto-comprobante">Comprobante N° 124 ✓</p>
+            <p class="receipt-detail" id="detalle-comprobante">
+              Cita confirmada para Ana. Un solo envío activo (doble clic bloqueado).
+            </p>
+          </article>
+        </div>
+
+        <!-- Columna derecha: Simulación 3 - IA simulada: Lectura de una receta -->
+        <div class="desktop-col">
+          <article class="card" aria-labelledby="titulo-leer-receta">
+            <div class="ai-badge-row">
+              <span class="ai-pill">IA simulada</span>
+              <span class="card__tag">Lectura de receta</span>
+            </div>
+
+            <div class="recipe-upload-row">
+              <div>
+                <h2 id="titulo-leer-receta" class="card__title">Escanear receta médica</h2>
+                <p class="card__helper">Sube una foto o usa la receta de ejemplo.</p>
+              </div>
+              <label class="btn btn-outline file-label" id="label-subir-foto" tabindex="0" role="button">
+                Subir foto
+                <input type="file" accept="image/*" id="input-foto-receta" class="sr-only" />
+              </label>
+            </div>
+          </article>
+
+          <article class="card" id="card-revision-receta" aria-labelledby="titulo-revision">
+            <h2 id="titulo-revision" class="sr-only">Revisar, corregir y confirmar receta</h2>
+
+            <div class="review-header">
+              <p class="review-patient">
+                Paciente: <strong id="receta-paciente">Ana</strong>
+              </p>
+              <span class="status-pill" id="estado-receta-badge">Pendiente de revisión</span>
+            </div>
+
+            <!-- Panel de revisión detallada -->
+            <div id="panel-revisar-receta" class="review-details" hidden>
+              <p><strong>Origen:</strong> Lectura óptica (IA simulada) · Confianza 94%</p>
+              <p><strong>Verifica:</strong> Nombre del medicamento, dosis y horario antes de confirmar.</p>
+            </div>
+
+            <p class="review-med" id="receta-medicamento">
+              Amoxicilina 250 mg — cada 8 horas
+            </p>
+
+            <!-- Formulario de corrección (conserva datos si hay error) -->
+            <form id="form-corregir-receta" class="inline-form" novalidate hidden>
+              <div class="form-field">
+                <label for="input-med-nombre">Medicamento y dosis:</label>
+                <input
+                  type="text"
+                  id="input-med-nombre"
+                  value="Amoxicilina 250 mg"
+                  placeholder="Ej. Amoxicilina 250 mg"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="input-med-frecuencia">Frecuencia:</label>
+                <input
+                  type="text"
+                  id="input-med-frecuencia"
+                  value="cada 8 horas"
+                  placeholder="Ej. cada 8 horas"
+                  required
+                />
+              </div>
+
+              <p id="error-form-receta" class="form-error" role="alert" hidden></p>
+
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-outline" id="btn-cancelar-receta">
+                  Cancelar
+                </button>
+                <button type="submit" class="btn btn-teal-solid">
+                  Guardar corrección
+                </button>
+              </div>
+            </form>
+
+            <div class="btn-row-3">
+              <button type="button" class="btn btn-outline" id="btn-revisar-receta">
+                Revisar
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-corregir-receta">
+                Corregir
+              </button>
+              <button type="button" class="btn btn-coral" id="btn-confirmar-receta">
+                Confirmar
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Barra inferior escritorio -->
+      <nav class="bottom-nav desktop-bottom-nav" aria-label="Navegación de Cuidadores">
+        <button type="button" class="bottom-nav__item active" data-subview="Familia">
+          Familia
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Calendario">
+          Calendario
+        </button>
+        <button type="button" class="bottom-nav__item" data-subview="Vacunas">
+          Vacunas
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Modal accesible reutilizable -->
+  <div
+    id="info-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-card">
+      <h2 id="modal-title" class="card__title">Información</h2>
+      <p id="modal-body" class="modal-text"></p>
+      <button type="button" class="btn btn-teal-solid" id="btn-cerrar-modal">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

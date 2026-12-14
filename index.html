@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CuidaMed — Salud clara para todos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#prevencion" id="link-inicio" class="brand" aria-label="CuidaMed, ir a Prevención">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span class="brand-text">
+            <strong>CuidaMed</strong>
+            <small>Salud sencilla día a día</small>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          id="btn-texto-grande"
+          class="btn-text-size"
+          aria-pressed="false"
+        >
+          Texto más grande
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Pantallas de CuidaMed">
+        <div class="nav-list" role="tablist" aria-label="Elegir sección">
+          <button
+            type="button"
+            role="tab"
+            id="tab-prevencion"
+            class="nav-tab"
+            aria-selected="true"
+            aria-controls="panel-prevencion"
+            data-panel="prevencion"
+          >
+            Prevención
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-cronicos"
+            class="nav-tab"
+            aria-selected="false"
+            aria-controls="panel-cronicos"
+            data-panel="cronicos"
+            tabindex="-1"
+          >
+            Crónicos y adultos mayores
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-cuidadores"
+            class="nav-tab"
+            aria-selected="false"
+            aria-controls="panel-cuidadores"
+            data-panel="cuidadores"
+            tabindex="-1"
+          >
+            Cuidadores
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="site-main" tabindex="-1">
+    <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ==================== PANTALLA 1: PREVENCIÓN ==================== -->
+    <section
+      id="panel-prevencion"
+      class="screen container"
+      role="tabpanel"
+      aria-labelledby="tab-prevencion"
+    >
+      <div class="screen-banner">
+        <div class="banner-copy">
+          <p class="eyebrow">Cuidado preventivo</p>
+          <h1>Cuida tu salud antes de sentir molestias</h1>
+          <p class="banner-desc">
+            Revisa tus chequeos recomendados, sigue hábitos diarios simples y guarda consejos claros para tu bienestar.
+          </p>
+        </div>
+        <div class="banner-summary" aria-label="Progreso de hábitos de hoy">
+          <span class="summary-label">Hábitos de hoy</span>
+          <strong id="habitos-progreso-texto" class="summary-value">2 de 4</strong>
+          <div class="progress-track" role="progressbar" aria-label="Progreso de hábitos diarios" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" id="habitos-progreso-rol">
+            <div class="progress-fill" id="habitos-progreso-barra" style="width: 50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout-grid layout-prevencion">
+        <article class="card">
+          <div class="card-header">
+            <h2>Hábitos diarios sencillos</h2>
+            <p class="card-subtitle">Marca lo que ya hiciste hoy.</p>
+          </div>
+          <ul class="check-list" id="lista-habitos">
+            <li class="check-item">
+              <label class="checkbox-row">
+                <input type="checkbox" data-habit checked>
+                <span>Tomar 6 vasos de agua durante el día</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="checkbox-row">
+                <input type="checkbox" data-habit checked>
+                <span>Caminar al menos 20 minutos a paso cómodo</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="checkbox-row">
+                <input type="checkbox" data-habit>
+                <span>Incluir 2 porciones de fruta o verdura</span>
+              </label>
+            </li>
+            <li class="check-item">
+              <label class="checkbox-row">
+                <input type="checkbox" data-habit>
+                <span>Dormir entre 7 y 8 horas esta noche</span>
+              </label>
+            </li>
+          </ul>
+        </article>
+
+        <!-- IA SIMULADA 1: RECOMENDACIÓN DE CHEQUEOS -->
+        <article class="card ai-card" aria-labelledby="titulo-ia-chequeos">
+          <div class="card-header card-header-split">
+            <div>
+              <div class="title-with-badge">
+                <h2 id="titulo-ia-chequeos">Recomendación de chequeos</h2>
+                <span class="badge-ai">IA simulada</span>
+              </div>
+              <p class="card-subtitle">
+                Sugerencias ficticias según edad y controles previos. Puedes ver el motivo, revisar la fuente, editar o descartar.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-restaurar-chequeos"
+              class="btn btn-outline-teal btn-sm"
+              hidden
+            >
+              Restaurar descartados
+            </button>
+          </div>
+
+          <ul class="item-list" id="lista-chequeos-ia"></ul>
+          <p id="chequeos-vacios" class="empty-state" hidden>
+            No quedan chequeos en esta lista. Usa «Restaurar descartados» para volver a verlos.
+          </p>
+        </article>
+
+        <article class="card card-full">
+          <div class="card-header">
+            <h2>Guías rápidas en lenguaje claro</h2>
+            <p class="card-subtitle">Consejos prácticos para aplicar en casa.</p>
+          </div>
+          <div class="tips-grid">
+            <div class="tip-box">
+              <span class="tag tag-teal">Corazón</span>
+              <h3>Cómo medir bien la presión</h3>
+              <p>Siéntate 5 minutos tranquilo, apoya la espalda, no cruces las piernas y coloca el brazo a la altura del pecho.</p>
+            </div>
+            <div class="tip-box">
+              <span class="tag tag-teal">Alimentación</span>
+              <h3>Menos sal, mismo sabor</h3>
+              <p>Prueba sazonar con limón, ajo, orégano o cilantro. Reducir la sal ayuda a cuidar tus riñones y tu presión.</p>
+            </div>
+            <div class="tip-box">
+              <span class="tag tag-coral">Señales de alerta</span>
+              <h3>Cuándo consultar pronto</h3>
+              <p>Si notas mareos frecuentes, falta de aire al caminar poco o dolor en el pecho, acude a un centro de salud.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: CRÓNICOS Y ADULTOS MAYORES ==================== -->
+    <section
+      id="panel-cronicos"
+      class="screen container"
+      role="tabpanel"
+      aria-labelledby="tab-cronicos"
+      hidden
+    >
+      <div class="screen-banner">
+        <div class="banner-copy">
+          <p class="eyebrow">Seguimiento personal · Ernesto Morales (72 años)</p>
+          <h1>Tus medicinas, controles y citas en orden</h1>
+          <p class="banner-desc">
+            Marca cada medicina cuando la tomes, escucha tus resultados en voz alta, anota tus controles y confirma tus citas.
+          </p>
+        </div>
+        <div class="banner-summary">
+          <span class="summary-label">Medicinas de hoy</span>
+          <strong id="resumen-tomas-cronicos" class="summary-value">1 de 3 tomadas</strong>
+          <p id="proxima-toma-cronicos" class="summary-note">Próxima: 13:00 · Metformina 850 mg</p>
+        </div>
+      </div>
+
+      <div class="layout-grid layout-cronicos">
+        <article class="card">
+          <div class="card-header">
+            <h2>Medicinas de hoy</h2>
+            <p class="card-subtitle">Pulsa el botón cuando ya hayas tomado la dosis.</p>
+          </div>
+          <ul class="med-list" id="lista-medicinas">
+            <li class="med-item is-done">
+              <div class="med-info">
+                <span class="med-time">08:00</span>
+                <div class="med-copy">
+                  <h3>Losartán 50 mg</h3>
+                  <p>1 pastilla con el desayuno · Para la presión</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-teal btn-toma" aria-pressed="true" data-med="Losartán 50 mg" data-hora="08:00">
+                Tomada
+              </button>
+            </li>
+            <li class="med-item">
+              <div class="med-info">
+                <span class="med-time">13:00</span>
+                <div class="med-copy">
+                  <h3>Metformina 850 mg</h3>
+                  <p>1 pastilla con el almuerzo · Para la glucosa</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-coral btn-toma" aria-pressed="false" data-med="Metformina 850 mg" data-hora="13:00">
+                Marcar toma
+              </button>
+            </li>
+            <li class="med-item">
+              <div class="med-info">
+                <span class="med-time">21:00</span>
+                <div class="med-copy">
+                  <h3>Atorvastatina 20 mg</h3>
+                  <p>1 pastilla antes de dormir · Para el colesterol</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-coral btn-toma" aria-pressed="false" data-med="Atorvastatina 20 mg" data-hora="21:00">
+                Marcar toma
+              </button>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Registrar un control de casa</h2>
+            <p class="card-subtitle">Guarda tu presión, glucosa o peso para mostrarlo en consulta.</p>
+          </div>
+
+          <form id="form-control" class="simple-form" novalidate>
+            <div class="field-group">
+              <label for="control-tipo">Tipo de control</label>
+              <select id="control-tipo" name="tipo">
+                <option value="Presión arterial">Presión arterial (ej. 125/78)</option>
+                <option value="Glucosa en sangre">Glucosa en sangre (ej. 108 mg/dL)</option>
+                <option value="Peso corporal">Peso corporal (ej. 68 kg)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="control-valor">Resultado medido *</label>
+              <input
+                type="text"
+                id="control-valor"
+                name="valor"
+                placeholder="Ej. 124/76 mmHg"
+                aria-describedby="error-control"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label for="control-nota">Cómo te sentías (opcional)</label>
+              <input
+                type="text"
+                id="control-nota"
+                name="nota"
+                placeholder="Ej. En ayunas y tranquilo"
+              >
+            </div>
+
+            <p id="error-control" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-coral btn-block">Guardar medición</button>
+          </form>
+
+          <div class="divider"></div>
+
+          <h3 class="subheading">Últimos registros</h3>
+          <ul class="record-list" id="lista-controles">
+            <li class="record-item">
+              <div class="item-copy">
+                <strong>Presión arterial: 126/78 mmHg</strong>
+                <p>Ayer, 08:20 · Antes del desayuno</p>
+              </div>
+              <span class="tag tag-teal">En rango</span>
+            </li>
+            <li class="record-item">
+              <div class="item-copy">
+                <strong>Glucosa en sangre: 112 mg/dL</strong>
+                <p>11 dic, 07:45 · En ayunas</p>
+              </div>
+              <span class="tag tag-teal">En rango</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- IA SIMULADA 2: LECTURA EN VOZ DE RESULTADOS -->
+        <article class="card card-full ai-card" aria-labelledby="titulo-ia-voz">
+          <div class="card-header">
+            <div class="title-with-badge">
+              <h2 id="titulo-ia-voz">Lectura en voz de resultados</h2>
+              <span class="badge-ai">IA simulada</span>
+            </div>
+            <p class="card-subtitle">
+              Escucha un resumen en lenguaje sencillo de tus últimos resultados ficticios de laboratorio y controles.
+            </p>
+          </div>
+
+          <div class="voice-layout">
+            <div class="voice-summary-box">
+              <div class="voice-status-row">
+                <span class="tag tag-teal" id="voz-estado-badge">Lista para leer</span>
+                <span class="voice-meta" id="voz-estado-texto">Resumen del 11 de diciembre de 2026</span>
+              </div>
+
+              <p id="voz-guion" class="voice-script">
+                Hola, Ernesto. Tus últimos resultados muestran una presión promedio de 126 sobre 78, dentro de lo esperado. Tu glucosa en ayunas fue de 112 miligramos por decilitro y tu hemoglobina glucosilada de 6.7 por ciento, lo que indica un buen control. Recuerda llevar este informe a tu consulta del jueves con la doctora Paredes.
+              </p>
+
+              <div class="action-row">
+                <button type="button" id="btn-voz-activar" class="btn btn-coral">
+                  Activar lectura
+                </button>
+                <button type="button" id="btn-voz-detener" class="btn btn-teal" disabled>
+                  Detener
+                </button>
+                <button
+                  type="button"
+                  id="btn-voz-fuente"
+                  class="btn btn-outline-teal"
+                  aria-expanded="false"
+                  aria-controls="panel-voz-fuente"
+                >
+                  Ver fuente
+                </button>
+              </div>
+            </div>
+
+            <div id="panel-voz-fuente" class="source-panel" hidden>
+              <h3>Fuente de los datos leídos</h3>
+              <ul class="source-list">
+                <li><strong>Laboratorio Central (ficticio):</strong> Informe #LAB-8841 del 11 dic 2026 — Glucosa en ayunas: 112 mg/dL; HbA1c: 6.7%.</li>
+                <li><strong>Cuaderno de casa CuidaMed:</strong> Promedio de 5 tomas de presión arterial entre el 6 y el 12 dic 2026 (126/78 mmHg).</li>
+                <li><strong>Nota de IA simulada:</strong> Texto demostrativo en lenguaje claro; no reemplaza la explicación de tu médica.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONFIRMAR CITA CON COMPROBANTE Y BLOQUEO DE DOBLE CLIC -->
+        <article class="card card-full" aria-labelledby="titulo-citas">
+          <div class="card-header">
+            <h2 id="titulo-citas">Confirmar cita médica y teléfonos útiles</h2>
+            <p class="card-subtitle">
+              Revisa tus datos y confirma tu cita. Al confirmar se genera tu comprobante y se bloquea el doble clic.
+            </p>
+          </div>
+
+          <div class="cita-layout">
+            <div class="cita-main">
+              <form id="form-cita" class="simple-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="cita-especialidad">Cita o especialidad *</label>
+                    <select id="cita-especialidad" name="especialidad" aria-describedby="error-cita" required>
+                      <option value="">Selecciona una cita</option>
+                      <option value="Medicina Interna — Dra. Valeria Paredes" selected>Medicina Interna — Dra. Valeria Paredes</option>
+                      <option value="Cardiología — Dr. Luis Mendoza">Cardiología — Dr. Luis Mendoza</option>
+                      <option value="Análisis de sangre (en ayunas)">Análisis de sangre (en ayunas)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="cita-modalidad">Modalidad *</label>
+                    <select id="cita-modalidad" name="modalidad" required>
+                      <option value="Presencial — Centro de Salud San Marcos">Presencial — Centro de Salud San Marcos</option>
+                      <option value="Videollamada guiada">Videollamada guiada</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="cita-fecha">Fecha *</label>
+                    <input
+                      type="date"
+                      id="cita-fecha"
+                      name="fecha"
+                      value="2026-12-18"
+                      aria-describedby="error-cita"
+                      required
+                    >
+                  </div>
+
+                  <div class="field-group">
+                    <label for="cita-hora">Hora *</label>
+                    <select id="cita-hora" name="hora" aria-describedby="error-cita" required>
+                      <option value="">Elige un horario</option>
+                      <option value="08:30">08:30</option>
+                      <option value="09:30" selected>09:30</option>
+                      <option value="11:00">11:00</option>
+                      <option value="16:00">16:00</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="cita-paciente">Nombre del paciente *</label>
+                    <input
+                      type="text"
+                      id="cita-paciente"
+                      name="paciente"
+                      value="Ernesto Morales"
+                      aria-describedby="error-cita"
+                      required
+                    >
+                  </div>
+
+                  <div class="field-group">
+                    <label for="cita-telefono">Teléfono de aviso (9 dígitos) *</label>
+                    <input
+                      type="tel"
+                      id="cita-telefono"
+                      name="telefono"
+                      placeholder="Ej. 987654321"
+                      inputmode="numeric"
+                      aria-describedby="error-cita"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="cita-notas">Indicación adicional (opcional)</label>
+                  <input
+                    type="text"
+                    id="cita-notas"
+                    name="notas"
+                    placeholder="Ej. Necesita acceso sin escaleras"
+                  >
+                </div>
+
+                <p id="error-cita" class="form-error" role="alert" hidden></p>
+
+                <div class="action-row">
+                  <button type="submit" id="btn-confirmar-cita" class="btn btn-coral">
+                    Confirmar cita
+                  </button>
+                  <span id="estado-bloqueo-cita" class="helper-note" aria-live="polite"></span>
+                </div>
+              </form>
+
+              <div id="comprobante-cita" class="receipt-box" tabindex="-1" hidden>
+                <div class="receipt-header">
+                  <div>
+                    <span class="tag tag-teal">Cita confirmada</span>
+                    <h3>Comprobante de atención</h3>
+                  </div>
+                  <strong class="receipt-code" id="comp-codigo">CM-2026-0000</strong>
+                </div>
+
+                <dl class="receipt-grid">
+                  <div>
+                    <dt>Paciente</dt>
+                    <dd id="comp-paciente"></dd>
+                  </div>
+                  <div>
+                    <dt>Especialidad / profesional</dt>
+                    <dd id="comp-especialidad"></dd>
+                  </div>
+                  <div>
+                    <dt>Fecha y hora</dt>
+                    <dd id="comp-fecha-hora"></dd>
+                  </div>
+                  <div>
+                    <dt>Modalidad / lugar</dt>
+                    <dd id="comp-modalidad"></dd>
+                  </div>
+                  <div>
+                    <dt>Teléfono de aviso</dt>
+                    <dd id="comp-telefono"></dd>
+                  </div>
+                  <div>
+                    <dt>Nota</dt>
+                    <dd id="comp-notas"></dd>
+                  </div>
+                </dl>
+
+                <p class="receipt-note">
+                  El botón de confirmar quedó bloqueado para evitar citas duplicadas. Llega 15 minutos antes con tu documento.
+                </p>
+
+                <div class="action-row">
+                  <button type="button" id="btn-nueva-cita" class="btn btn-outline-teal">
+                    Programar otra cita
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="appointments-aside" aria-label="Citas registradas y teléfonos útiles">
+              <div class="appointment-box">
+                <span class="tag tag-teal">Martes 23 dic · 07:30</span>
+                <h3>Análisis de sangre (en ayunas)</h3>
+                <p>Laboratorio Central, piso 1. Solo tomar agua antes del examen.</p>
+              </div>
+              <div class="appointment-box emergency-box">
+                <span class="tag tag-coral">Ayuda rápida</span>
+                <h3>¿Necesitas orientación ahora?</h3>
+                <p>Línea médica 24 h (ficticia): <strong>(01) 555-0140</strong> · Urgencias: <strong>106</strong></p>
+              </div>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: CUIDADORES ==================== -->
+    <section
+      id="panel-cuidadores"
+      class="screen container"
+      role="tabpanel"
+      aria-labelledby="tab-cuidadores"
+      hidden
+    >
+      <div class="screen-banner">
+        <div class="banner-copy">
+          <p class="eyebrow">Panel para familiares y cuidadores</p>
+          <h1>Organiza el cuidado diario sin enredos</h1>
+          <p class="banner-desc">
+            Elige a la persona que cuidas para ver sus medicinas, revisar recetas, organizar tareas y dejar notas del turno.
+          </p>
+        </div>
+
+        <div class="care-selector-box">
+          <label for="selector-paciente" class="selector-label">Cuidando a:</label>
+          <select id="selector-paciente" class="selector-input">
+            <option value="elena">Elena Morales (76 años)</option>
+            <option value="ernesto">Ernesto Morales (72 años)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-strip" id="resumen-paciente" aria-label="Resumen del día de la persona cuidada">
+        <div class="metric-card">
+          <span class="metric-label">Tomas de hoy</span>
+          <strong class="metric-value" id="cuid-tomas">3 de 4</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Próxima medicina</span>
+          <strong class="metric-value" id="cuid-proxima">20:00 · Enalapril</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Estado general</span>
+          <strong class="metric-value" id="cuid-estado">Al día y tranquila</strong>
+        </div>
+      </div>
+
+      <div class="layout-grid layout-cuidadores">
+        <!-- IA SIMULADA 3: LECTURA DE UNA RECETA -->
+        <article class="card card-full ai-card" aria-labelledby="titulo-ia-receta">
+          <div class="card-header card-header-split">
+            <div>
+              <div class="title-with-badge">
+                <h2 id="titulo-ia-receta">Lectura de una receta</h2>
+                <span class="badge-ai">IA simulada</span>
+              </div>
+              <p class="card-subtitle">
+                Extracción ficticia de una receta médica. Siempre revisa, corrige si hace falta y confirma antes de aplicarla.
+              </p>
+            </div>
+            <span id="receta-estado-badge" class="tag tag-coral">Pendiente de revisión</span>
+          </div>
+
+          <div class="rx-layout">
+            <div class="rx-original">
+              <span class="tag tag-teal" id="rx-folio">Receta ficticia #RX-204</span>
+              <h3 id="rx-medico">Dra. Valeria Paredes · 12 dic 2026</h3>
+              <p class="rx-quote" id="rx-texto-original"></p>
+              <p class="rx-disclaimer">
+                Aviso: lectura simulada con fines demostrativos. Verifica el nombre y la dosis con el documento original.
+              </p>
+            </div>
+
+            <div class="rx-detected">
+              <h3>Datos detectados</h3>
+              <dl class="rx-summary-list" id="rx-vista-resumen"></dl>
+
+              <div class="action-row">
+                <button
+                  type="button"
+                  id="btn-rx-revisar"
+                  class="btn btn-outline-teal"
+                  aria-expanded="false"
+                  aria-controls="panel-rx-revision"
+                >
+                  Revisar
+                </button>
+                <button
+                  type="button"
+                  id="btn-rx-corregir"
+                  class="btn btn-teal"
+                  aria-expanded="false"
+                  aria-controls="form-rx-corregir"
+                >
+                  Corregir
+                </button>
+                <button
+                  type="button"
+                  id="btn-rx-confirmar"
+                  class="btn btn-coral"
+                >
+                  Confirmar
+                </button>
+              </div>
+
+              <!-- Panel de revisión paso a paso -->
+              <div id="panel-rx-revision" class="source-panel" hidden>
+                <h4>Lista rápida de verificación</h4>
+                <ul class="source-list" id="rx-lista-revision"></ul>
+              </div>
+
+              <!-- Formulario de corrección (conserva datos si hay error) -->
+              <form id="form-rx-corregir" class="simple-form rx-edit-form" novalidate hidden>
+                <h4>Corregir datos de la receta</h4>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="rx-input-med">Medicamento *</label>
+                    <input type="text" id="rx-input-med" aria-describedby="error-rx" required>
+                  </div>
+                  <div class="field-group">
+                    <label for="rx-input-dosis">Dosis *</label>
+                    <input type="text" id="rx-input-dosis" aria-describedby="error-rx" required>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="rx-input-horario">Horario *</label>
+                    <input type="text" id="rx-input-horario" aria-describedby="error-rx" required>
+                  </div>
+                  <div class="field-group">
+                    <label for="rx-input-duracion">Duración *</label>
+                    <input type="text" id="rx-input-duracion" aria-describedby="error-rx" required>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="rx-input-indicacion">Indicación en lenguaje sencillo</label>
+                  <input type="text" id="rx-input-indicacion">
+                </div>
+
+                <p id="error-rx" class="form-error" role="alert" hidden></p>
+
+                <div class="action-row">
+                  <button type="submit" class="btn btn-coral">Guardar corrección</button>
+                  <button type="button" id="btn-rx-cancelar-edicion" class="btn btn-outline-teal">Cancelar</button>
+                </div>
+              </form>
+
+              <p id="rx-confirmacion-msg" class="confirm-banner" hidden></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Tareas pendientes</h2>
+            <p class="card-subtitle">Marca lo completado o agrega una tarea nueva.</p>
+          </div>
+
+          <ul class="check-list" id="lista-tareas"></ul>
+
+          <form id="form-tarea" class="inline-form" novalidate>
+            <label for="input-tarea" class="sr-only">Nueva tarea de cuidado</label>
+            <input
+              type="text"
+              id="input-tarea"
+              placeholder="Ej. Medir presión a las 18:00"
+              aria-describedby="error-tarea"
+              required
+            >
+            <button type="submit" class="btn btn-coral">Agregar tarea</button>
+          </form>
+          <p id="error-tarea" class="form-error" role="alert" hidden></p>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Botiquín compartido</h2>
+            <p class="card-subtitle">Controla cuántas pastillas quedan para reponer a tiempo.</p>
+          </div>
+
+          <ul class="item-list" id="lista-botiquin"></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Notas rápidas entre cuidadores</h2>
+            <p class="card-subtitle">Deja avisos breves para el siguiente turno familiar.</p>
+          </div>
+
+          <form id="form-nota" class="simple-form" novalidate>
+            <div class="field-group">
+              <label for="input-nota">Escribir nota</label>
+              <textarea
+                id="input-nota"
+                rows="3"
+                placeholder="Ej. Almorzó bien y caminó 15 minutos en el patio."
+                aria-describedby="error-nota"
+                required
+              ></textarea>
+            </div>
+            <p id="error-nota" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-coral">Guardar nota</button>
+          </form>
+
+          <ul class="notes-list" id="lista-notas"></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Contactos de apoyo y emergencia</h2>
+            <p class="card-subtitle">Datos ficticios de referencia rápida.</p>
+          </div>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <div class="item-copy">
+                <h3>Dra. Valeria Paredes</h3>
+                <p>Médica de cabecera · Horario 08:00 a 18:00</p>
+              </div>
+              <a href="tel:015550192" class="btn btn-teal">Llamar (01) 555-0192</a>
+            </li>
+            <li class="contact-item">
+              <div class="item-copy">
+                <h3>Carlos Morales (hijo)</h3>
+                <p>Familiar de relevo para turnos nocturnos</p>
+              </div>
+              <a href="tel:999000112" class="btn btn-teal">Llamar 999 000 112</a>
+            </li>
+            <li class="contact-item contact-urgent">
+              <div class="item-copy">
+                <h3>Emergencias médicas</h3>
+                <p>Atención inmediata las 24 horas</p>
+              </div>
+              <a href="tel:106" class="btn btn-coral">Llamar al 106</a>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>CuidaMed</strong> · Prototipo educativo con datos y funciones de IA simuladas.</p>
+      <p>La información mostrada no reemplaza la consulta con un profesional de la salud.</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
